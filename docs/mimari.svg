@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1130" viewBox="0 0 1400 1130" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6871"/></marker></defs>
+<rect width="1400" height="1130" fill="#f6f7f8"/>
+<text x="60" y="62" font-size="30" font-weight="600" fill="#1c2126" text-anchor="start">report-watch nasıl çalışır</text>
+<text x="60" y="92" font-size="16" font-weight="400" fill="#5d6871" text-anchor="start">Her şey kendi bilgisayarında çalışır. Yapay zekâ modeli yok; kararı kurallar ve istatistik verir.</text>
+<text x="60" y="142" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">1. Başlat</text>
+<rect x="60" y="156" width="430" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="186" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Windows Görev Zamanlayıcı</text>
+<text x="76" y="211" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Her sabah belirlediğin saatte agent'ı çalıştırır</text>
+<rect x="530" y="156" width="430" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="546" y="186" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Ayarlar</text>
+<text x="546" y="211" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">config.yaml: raporlar ve kolonlar · .env: şifreler</text>
+<line x1="490" y1="196" x2="526" y2="196" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="60" y="290" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">2. Oku</text>
+<rect x="60" y="304" width="210" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="334" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">MicroStrategy</text>
+<text x="76" y="359" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rapor veya küp</text>
+<rect x="290" y="304" width="210" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="306" y="334" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Power BI</text>
+<text x="306" y="359" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Veri + yenileme kaydı</text>
+<rect x="520" y="304" width="210" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="536" y="334" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Tableau</text>
+<text x="536" y="359" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Görünüm + extract</text>
+<rect x="750" y="304" width="210" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="766" y="334" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Excel / CSV</text>
+<text x="766" y="359" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">En yeni dosya</text>
+<line x1="510" y1="236" x2="510" y2="298" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="60" y="438" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">3. Hazırla</text>
+<rect x="60" y="452" width="900" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="482" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Ortak tablo</text>
+<text x="76" y="507" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Sayı ve tarihleri çevirir, toplam satırlarını atar, son tamamlanmış günü ve benzer geçmiş günleri seçer</text>
+<line x1="510" y1="384" x2="510" y2="446" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="60" y="586" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">4. Kontrol et</text>
+<rect x="60" y="600" width="290" height="186" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="630" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Kesin kurallar</text>
+<text x="76" y="655" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rapor açılıyor mu, yenilenmiş mi</text>
+<text x="76" y="676" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Veri güncel mi, eksik gün var mı</text>
+<text x="76" y="697" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rapor boş mu</text>
+<text x="76" y="718" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">#DIV/0!, mükerrer satır</text>
+<text x="76" y="739" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tanımlı alt ve üst sınırlar</text>
+<rect x="370" y="600" width="290" height="186" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="386" y="630" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Geçmişle karşılaştırma</text>
+<text x="386" y="655" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Toplamlar alışılmış seviyede mi</text>
+<text x="386" y="676" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Bölge veya mağaza kayıp mı</text>
+<text x="386" y="697" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Boş hücre oranı artmış mı</text>
+<text x="386" y="718" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Kolonlar değişmiş mi</text>
+<text x="386" y="739" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Eski rakamlar oynamış mı</text>
+<rect x="770" y="600" width="190" height="186" rx="8" fill="#eef3f8" stroke="#c3cad0"/>
+<text x="786" y="630" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Geçmiş (SQLite)</text>
+<text x="786" y="655" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Her sabahın özeti:</text>
+<text x="786" y="676" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">toplamlar, kolonlar,</text>
+<text x="786" y="697" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">kırılımlar</text>
+<text x="786" y="718" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Satır verisi tutulmaz</text>
+<line x1="766" y1="655" x2="666" y2="655" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="716" y="645" font-size="13.5" font-weight="400" fill="#5d6871" text-anchor="middle">önceki</text>
+<line x1="664" y1="725" x2="764" y2="725" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="716" y="748" font-size="13.5" font-weight="400" fill="#5d6871" text-anchor="middle">bugünkü</text>
+<line x1="510" y1="532" x2="510" y2="594" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="60" y="840" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">5. Karar ver</text>
+<rect x="60" y="854" width="286" height="80" rx="8" fill="#fbeae9" stroke="#fbeae9"/>
+<text x="76" y="884" font-size="17" font-weight="600" fill="#b3261e" text-anchor="start">Sorun</text>
+<text x="76" y="909" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">En az bir ciddi bulgu var</text>
+<rect x="367" y="854" width="286" height="80" rx="8" fill="#fdf1dc" stroke="#fdf1dc"/>
+<text x="383" y="884" font-size="17" font-weight="600" fill="#855300" text-anchor="start">Uyarı</text>
+<text x="383" y="909" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Şüpheli, göz atman yeterli</text>
+<rect x="674" y="854" width="286" height="80" rx="8" fill="#e6f3ea" stroke="#e6f3ea"/>
+<text x="690" y="884" font-size="17" font-weight="600" fill="#256b3e" text-anchor="start">Tamam</text>
+<text x="690" y="909" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Açmana gerek yok</text>
+<line x1="510" y1="786" x2="510" y2="848" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="60" y="988" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">6. Göster</text>
+<rect x="60" y="1002" width="900" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="1032" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">HTML özet</text>
+<text x="76" y="1057" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tarayıcıda açılır. Sorunlu raporlar en üstte, sebebi ve beklenen değerle birlikte</text>
+<line x1="510" y1="934" x2="510" y2="996" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1000" y="156" width="340" height="926" rx="8" fill="#eef3f8" stroke="#c3cad0"/>
+<text x="1000" y="142" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">İstatistik nasıl karar veriyor?</text>
+<text x="1020" y="190" font-size="15" font-weight="600" fill="#1c2126" text-anchor="start">Bugünkü değer</text>
+<text x="1020" y="222" font-size="25" font-weight="600" fill="#1f5f99" text-anchor="start">502.622</text>
+<text x="1020" y="248" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Kampanya raporu, cumartesi cirosu</text>
+<text x="1020" y="306" font-size="15" font-weight="600" fill="#1c2126" text-anchor="start">Normal seviye</text>
+<text x="1020" y="338" font-size="25" font-weight="600" fill="#1f5f99" text-anchor="start">1.390.818</text>
+<text x="1020" y="364" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Önceki 8 cumartesinin ortancası.</text>
+<text x="1020" y="384" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tek bir uç gün ortancayı bozmaz.</text>
+<text x="1020" y="442" font-size="15" font-weight="600" fill="#1c2126" text-anchor="start">Olağan oynama</text>
+<text x="1020" y="474" font-size="25" font-weight="600" fill="#1f5f99" text-anchor="start">± 103.096</text>
+<text x="1020" y="500" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Cumartesiler normalden</text>
+<text x="1020" y="520" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">genelde bu kadar sapıyor (MAD).</text>
+<text x="1020" y="578" font-size="15" font-weight="600" fill="#1c2126" text-anchor="start">Bugünkü sapma</text>
+<text x="1020" y="610" font-size="25" font-weight="600" fill="#1f5f99" text-anchor="start">8,6 kat</text>
+<text x="1020" y="636" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Fark 888.196, yani olağan</text>
+<text x="1020" y="656" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">oynamanın 8,6 katı ve %64 düşük.</text>
+<line x1="1020" y1="700" x2="1320" y2="700" stroke="#c3cad0"/>
+<text x="1020" y="732" font-size="15" font-weight="600" fill="#1c2126" text-anchor="start">Karar kuralı</text>
+<text x="1020" y="766" font-size="15" font-weight="600" fill="#256b3e" text-anchor="start">Tamam</text>
+<text x="1100" y="766" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Sapma 4 kattan az veya</text>
+<text x="1100" y="786" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">fark %20'den küçük</text>
+<text x="1020" y="820" font-size="15" font-weight="600" fill="#855300" text-anchor="start">Uyarı</text>
+<text x="1100" y="820" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">4 kattan fazla ve</text>
+<text x="1100" y="840" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">fark %20 ile %50 arası</text>
+<text x="1020" y="874" font-size="15" font-weight="600" fill="#b3261e" text-anchor="start">Sorun</text>
+<text x="1100" y="874" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">4 kattan fazla ve</text>
+<text x="1100" y="894" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">fark %50 veya üstü</text>
+<rect x="1020" y="914" width="300" height="58" rx="6" fill="#fbeae9"/>
+<text x="1034" y="938" font-size="16" font-weight="600" fill="#b3261e" text-anchor="start">Sonuç: Sorun</text>
+<text x="1034" y="960" font-size="14.5" font-weight="400" fill="#b3261e" text-anchor="start">8,6 kat sapma ve %64 fark</text>
+</svg>

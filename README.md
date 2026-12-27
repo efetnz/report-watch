@@ -35,6 +35,10 @@ Demo, üç BI aracını taklit eden yerel bir sunucu açar, 10 sahte raporu kont
 
 Günlük veride her gün, önceki haftaların aynı günüyle karşılaştırılır; böylece hafta sonu düşüşü alarm üretmez. Hafta sonu verisi gelmeyen raporlar kendiliğinden tanınır. Tarih kolonu olmayan raporlar önceki sabahların kayıtlarıyla karşılaştırılır, bu yüzden bazı kontroller ilk günlerde "Atlandı" görünür.
 
+## Nasıl çalışır
+
+![Mimari](docs/mimari.png)
+
 ## Kendi raporlarını bağla
 
 1. `config.example.yaml` dosyasını `config.yaml`, `.env.example` dosyasını `.env` olarak kopyala. İkisi de git'e gönderilmez.
