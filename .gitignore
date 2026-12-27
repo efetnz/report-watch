@@ -1,0 +1,11 @@
+# Secrets and company data never go to the repo
+.env
+config.yaml
+data/
+output/
+demo_output/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

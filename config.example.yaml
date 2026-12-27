@@ -1,0 +1,75 @@
+# config.yaml olarak kopyala ve kendi raporlarına göre düzenle.
+# Şifreler buraya yazılmaz; .env dosyasında durur, burada sadece değişken adları var.
+
+settings:
+  # Veri gelmesi beklenmeyen günler
+  holidays: [2027-01-01, 2027-04-23, 2027-05-01, 2027-05-19]
+
+# Kullanmadığın kaynakları silebilirsin.
+sources:
+  mstr:
+    type: microstrategy
+    base_url: https://bi.sirket.com/MicroStrategyLibrary
+    project_id: PROJE_ID
+    login_mode: 1            # 1 = standart kullanıcı, 16 = LDAP
+    username_env: MSTR_USERNAME
+    password_env: MSTR_PASSWORD
+    # verify_ssl: C:/sertifikalar/sirket-ca.pem   # şirket sertifikası gerekiyorsa
+  pbi:
+    type: powerbi
+    tenant_id_env: PBI_TENANT_ID
+    client_id_env: PBI_CLIENT_ID
+    client_secret_env: PBI_CLIENT_SECRET
+  tableau:
+    type: tableau
+    server: https://tableau.sirket.com
+    site: ""                 # adresteki /site/ sonrasındaki kısım, varsayılan site için boş
+    api_version: "3.21"
+    token_name_env: TABLEAU_TOKEN_NAME
+    token_secret_env: TABLEAU_TOKEN_SECRET
+  dosya:
+    type: file
+
+# Tüm raporlar için geçerli eşikler. Her raporda ayrıca değiştirilebilir.
+defaults:
+  max_age_days: 1            # en yeni veri en fazla kaç gün geride olabilir (1 = dün)
+  max_refresh_age_hours: 20  # son yenileme bundan eskiyse "bu sabah yenilenmemiş"
+  warn_pct: 20               # normalden sapma yüzdesi: uyarı
+  fail_pct: 50               # normalden sapma yüzdesi: sorun
+
+reports:
+  - name: Günlük Satış
+    source: mstr
+    report_id: RAPOR_ID      # Intelligent Cube için bunun yerine cube_id
+    link: https://bi.sirket.com/MicroStrategyLibrary/app
+    date_column: Tarih
+    key: [Tarih, Mağaza]     # bir satırı tekil yapan kolonlar
+    segments: [Bölge]        # her gün gelmesi beklenen kırılımlar
+    metrics:
+      Ciro: {min: 0}
+      Marj: {min: -1, max: 1, agg: mean}   # oranlar toplanmaz, ortalaması alınır
+
+  - name: Müşteri Özeti
+    source: pbi
+    workspace_id: WORKSPACE_ID
+    dataset_id: DATASET_ID
+    # Büyük tablolarda "table" yerine DAX ile özetle (API sınırı 100.000 satır)
+    dax: >
+      EVALUATE SUMMARIZECOLUMNS('Takvim'[Tarih], 'Musteri'[Segment],
+      "Müşteri Sayısı", DISTINCTCOUNT('Musteri'[Id]))
+    date_column: Tarih
+    segments: [Segment]
+    metrics: [Müşteri Sayısı]
+
+  - name: Web Trafiği
+    source: tableau
+    view_id: VIEW_ID
+    extract_name: Web Extract   # isteğe bağlı, site yöneticisi izni ister
+    date_column: Tarih
+    metrics: [Ziyaret]
+
+  - name: Bütçe
+    source: dosya
+    path: C:/Raporlar/butce_*.xlsx   # en yeni dosya okunur
+    metrics: [Tutar]
+    decimal: ","             # metin olarak gelen sayılar 1.234,56 biçimindeyse
