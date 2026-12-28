@@ -38,6 +38,7 @@
 <text x="76" y="697" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rapor boş mu</text>
 <text x="76" y="718" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">#DIV/0!, mükerrer satır</text>
 <text x="76" y="739" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tanımlı alt ve üst sınırlar</text>
+<text x="76" y="760" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rakam veritabanıyla aynı mı (SQL)</text>
 <rect x="370" y="600" width="290" height="186" rx="8" fill="#fff" stroke="#c3cad0"/>
 <text x="386" y="630" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Geçmişle karşılaştırma</text>
 <text x="386" y="655" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Toplamlar alışılmış seviyede mi</text>

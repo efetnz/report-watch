@@ -30,6 +30,12 @@ sources:
   dosya:
     type: file
 
+# İsteğe bağlı: kontrol SQL'lerinin çalışacağı veritabanları. Salt okunur bir kullanıcı kullan.
+databases:
+  dwh:
+    url_env: DWH_URL         # adres .env dosyasında durur
+    timeout_seconds: 300
+
 # Tüm raporlar için geçerli eşikler. Her raporda ayrıca değiştirilebilir.
 defaults:
   max_age_days: 1            # en yeni veri en fazla kaç gün geride olabilir (1 = dün)
@@ -48,6 +54,16 @@ reports:
     metrics:
       Ciro: {min: 0}
       Marj: {min: -1, max: 1, agg: mean}   # oranlar toplanmaz, ortalaması alınır
+    # İsteğe bağlı: rakamları doğrudan veritabanından doğrula. Kritik raporlar için önerilir.
+    control:
+      database: dwh
+      days: 5                # son 5 kapanmış gün
+      tolerance_pct: 0.5
+      sql: |
+        SELECT tarih AS "Tarih", bolge AS "Bölge", SUM(ciro) AS "Ciro"
+        FROM satis
+        WHERE tarih >= :start AND tarih < :next_day
+        GROUP BY tarih, bolge
 
   - name: Müşteri Özeti
     source: pbi

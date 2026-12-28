@@ -23,8 +23,10 @@ def test_demo_finds_exactly_the_broken_reports(tmp_path):
     outcomes, _ = run_demo(tmp_path / "demo")
     status = {o.name: o.status for o in outcomes}
     healthy = {"Günlük Satış", "Müşteri Özeti", "Web Trafiği"}
+    found = {o.name: {r.check for r in o.results if r.status in ("fail", "warn")} for o in outcomes}
+    assert found["Bölge Cirosu"] == {"Veritabanı karşılaştırması"}
     assert {n for n, s in status.items() if s == "ok"} == healthy
-    assert len(status) == 10
+    assert len(status) == 11
 
 
 def test_failed_run_never_becomes_the_new_normal(tmp_path, today):

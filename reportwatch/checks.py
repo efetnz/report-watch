@@ -7,9 +7,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date, datetime
+from decimal import Decimal
 
 import pandas as pd
 
+from . import control
 from .connectors import Snapshot
 from .parsing import is_empty, is_error, to_dates, to_number
 
@@ -499,6 +501,93 @@ def check_restated(ctx: Context, profile: dict) -> list[Result]:
     return out or [Result(name, OK, "Kapanmış günler değişmemiş.")]
 
 
+def check_control(ctx: Context, databases: control.Databases | None, earlier: list[Result]) -> list[Result]:
+    """Compare the last closed days with the report's own control query."""
+    options = ctx.cfg.get("control")
+    if not options:
+        return []
+    name = "Veritabanı karşılaştırması"
+    # A report that is already known to be stale or broken is not worth a query.
+    blocking = [r.check for r in earlier if r.status == FAIL
+                and r.check in ("Yenileme", "Satır sayısı", "Kolonlar", "Güncellik")]
+    blocking += [r.check for r in earlier if r.status == WARN and r.check == "Yenileme"]
+    if blocking:
+        return [Result(name, SKIP, f"Önce şu sorun çözülmeli, sorgu çalıştırılmadı: {names(blocking)}.")]
+    options = {**control.DEFAULTS, **options}
+    try:
+        return _compare_with_database(ctx, databases, options, name)
+    except control.ControlError as e:
+        return [Result(name, WARN, f"Karşılaştırma yapılamadı. {e}")]
+
+
+def _compare_with_database(ctx: Context, databases, options: dict, name: str) -> list[Result]:
+    start = end = None
+    rows = pd.Series(True, index=ctx.df.index)
+    if ctx.current is not None:
+        if len(ctx.periods) > 1 and pd.Series(ctx.periods).diff().median() > pd.Timedelta(days=3):
+            return [Result(name, SKIP, "Şimdilik yalnızca günlük raporlarda yapılıyor.")]
+        first = max(ctx.current - pd.Timedelta(days=options["days"] - 1), ctx.periods[0])
+        rows = ctx.dates.between(first, ctx.current)
+        start, end = first.date(), ctx.current.date()
+
+    database = control.match_columns(
+        databases.query(options["database"], options["sql"], start, end), list(ctx.df.columns))
+    metrics = [m for m in ctx.numbers if m in database]
+    if not metrics:
+        raise control.ControlError(f"Sorgu şu kolonlardan en az birini döndürmeli: {names(ctx.numbers)}.")
+    if not len(database):
+        return [Result(name, FAIL, f"Veritabanında {_span(start, end)} için hiç kayıt yok, raporda var.")]
+
+    date_column = ctx.cfg.get("date_column")
+    keys = [c for c in database.columns if c not in metrics]
+    report = ctx.df.loc[rows, keys].copy()
+    for c in keys:
+        if c == date_column:
+            report[c] = ctx.dates[rows].dt.strftime("%d.%m.%Y")
+            database[c] = to_dates(database[c], ctx.today).dt.strftime("%d.%m.%Y")
+        else:
+            database[c] = database[c].map(control.label)
+            report[c] = report[c].map(control.label)
+    for m in metrics:
+        report[m] = ctx.numbers[m][rows]
+        database[m] = to_number(database[m].map(lambda v: float(v) if isinstance(v, Decimal) else v))
+
+    out, compared = [], 0
+    for m in metrics:
+        mean = metric_options(ctx.cfg)[m].get("agg") == "mean"
+        differences, compared, shared = control.compare(report, database, keys, m, mean, options["tolerance_pct"])
+        if keys and not shared:
+            raise control.ControlError(
+                "Kırılım değerleri hiç eşleşmiyor. "
+                f"Raporda: {', '.join(report[keys].iloc[0])}. Sorguda: {', '.join(database[keys].iloc[0])}.")
+        if differences:
+            shown = "; ".join(_difference(d) for d in differences[:3])
+            more = f"; ve {len(differences) - 3} fark daha" if len(differences) > 3 else ""
+            out.append(Result(name, FAIL,
+                              f"'{m}' tutmuyor ({compared} karşılaştırmada {len(differences)} fark). {shown}{more}."))
+    return out or [Result(name, OK, f"{names(metrics)}: {_span(start, end)} için veritabanıyla aynı "
+                                    f"({compared} karşılaştırma).")]
+
+
+def _span(start, end) -> str:
+    if start is None:
+        return "bu rapor"
+    return day(end) if start == end else f"{day(start)} - {day(end)}"
+
+
+def _difference(d: control.Difference) -> str:
+    where = ", ".join(d.where)
+    if d.report is None:
+        return f"{where}: raporda yok, veritabanında {num(d.database)}"
+    if d.database is None:
+        return f"{where}: raporda {num(d.report)}, veritabanında yok"
+    text = f"{where}: raporda {num(d.report)}, veritabanında {num(d.database)}"
+    if not d.database:
+        return text
+    change = (d.report - d.database) / abs(d.database) * 100
+    return f"{text} (%{num(abs(change))} {'eksik' if change < 0 else 'fazla'})"
+
+
 # ----------------------------------------------------------------- all of it
 
 def build_profile(ctx: Context) -> dict:
@@ -527,7 +616,7 @@ def build_profile(ctx: Context) -> dict:
     }
 
 
-def run_checks(snap: Snapshot, cfg: dict, today: date, holidays=(), runs=(), accepted=None):
+def run_checks(snap: Snapshot, cfg: dict, today: date, holidays=(), runs=(), accepted=None, databases=None):
     """Return (results, profile) for one report."""
     cfg = {**DEFAULTS, **cfg}
     ctx = prepare(snap.data, cfg, today, holidays, runs, accepted)
@@ -545,6 +634,7 @@ def run_checks(snap: Snapshot, cfg: dict, today: date, holidays=(), runs=(), acc
             + check_segments(ctx, profile)
             + check_restated(ctx, profile)
         )
+    results += check_control(ctx, databases, results)
     if ctx.dropped_totals:
         results.append(Result("Toplam satırları", OK, f"{ctx.dropped_totals} toplam satırı hesaba katılmadı."))
     return results, profile

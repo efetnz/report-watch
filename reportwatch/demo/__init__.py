@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import sqlite3
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -17,6 +18,26 @@ FIELDS = {
     "segments": ["Bölge"],
     "metrics": {"Ciro": {"min": 0}, "Sipariş": {"min": 0}},
 }
+
+
+CONTROL = {
+    "database": "dwh",
+    "sql": """
+        SELECT tarih AS "Tarih", bolge AS "Bölge", SUM(ciro) AS "Ciro"
+        FROM satis WHERE tarih BETWEEN :start AND :end
+        GROUP BY tarih, bolge
+    """,
+}
+
+
+def fake_database(path: Path, df) -> str:
+    """A SQLite file with the source table of the sales reports. Returns its address."""
+    table = df.assign(Tarih=df["Tarih"].dt.strftime("%Y-%m-%d"))
+    table.columns = ["tarih", "bolge", "kanal", "ciro", "siparis"]
+    db = sqlite3.connect(path)
+    table.to_sql("satis", db, index=False, if_exists="replace")
+    db.close()
+    return f"sqlite:///{path.resolve().as_posix()}"
 
 
 def sources(url: str) -> dict:
@@ -59,7 +80,9 @@ def run_demo(folder: Path):
 
     broken_file = d.excel_error(d.sales(today, 8))
     broken_file.assign(Tarih=broken_file["Tarih"].dt.date).to_excel(folder / "butce.xlsx", index=False)
+    os.environ["DEMO_DWH"] = fake_database(folder / "dwh.db", d.sales(today, 1))
     fake = {
+        "CIRO": FakeReport(d.small_gap(d.sales(today, 1))),
         "SATIS": FakeReport(d.sales(today, 1)),
         "MAGAZA": FakeReport(d.missing_region(d.sales(today, 2))),
         "STOK": FakeReport(d.stale(d.sales(today, 3)),
@@ -73,7 +96,8 @@ def run_demo(folder: Path):
         "iade": FakeReport(d.region_crash(d.sales(today, 9))),
     }
     reports = [
-        {"name": "Günlük Satış", "source": "mstr", "report_id": "SATIS"},
+        {"name": "Günlük Satış", "source": "mstr", "report_id": "SATIS", "control": CONTROL},
+        {"name": "Bölge Cirosu", "source": "mstr", "report_id": "CIRO", "control": CONTROL},
         {"name": "Mağaza Performansı", "source": "mstr", "report_id": "MAGAZA"},
         {"name": "Stok Durumu", "source": "mstr", "cube_id": "STOK"},
         {"name": "Silinmiş Rapor", "source": "mstr", "report_id": "YOK"},
@@ -87,6 +111,7 @@ def run_demo(folder: Path):
     with FakeBI(fake) as server:
         config = parse_config(
             {"settings": {"output_dir": "."}, "sources": sources(server.url),
+             "databases": {"dwh": {"url_env": "DEMO_DWH"}},
              "reports": [{**FIELDS, **r} for r in reports]},
             folder.resolve(),
         )

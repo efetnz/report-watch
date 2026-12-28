@@ -15,7 +15,7 @@ pip install -r requirements.txt
 python -m reportwatch demo --open
 ```
 
-Demo, üç BI aracını taklit eden yerel bir sunucu açar, 10 sahte raporu kontrol eder ve özeti gösterir. Raporların 7'si bilerek bozulmuştur.
+Demo, üç BI aracını taklit eden yerel bir sunucu açar, 11 sahte raporu kontrol eder ve özeti gösterir. Raporların 8'i bilerek bozulmuştur.
 
 ## Neleri kontrol eder
 
@@ -32,6 +32,7 @@ Demo, üç BI aracını taklit eden yerel bir sunucu açar, 10 sahte raporu kont
 | Alışılmadık değer | Toplam, normal seviyesinden belirgin sapmış |
 | Kırılımlar | Bir bölge veya mağaza kaybolmuş ya da tek başına çökmüş |
 | Geçmiş değişimi | Kapanmış günlerin rakamları sonradan değişmiş |
+| Veritabanı karşılaştırması | Rapordaki rakam, yazdığın kontrol SQL'inin sonucuyla tutmuyor (isteğe bağlı) |
 
 Günlük veride her gün, önceki haftaların aynı günüyle karşılaştırılır; böylece hafta sonu düşüşü alarm üretmez. Hafta sonu verisi gelmeyen raporlar kendiliğinden tanınır. Tarih kolonu olmayan raporlar önceki sabahların kayıtlarıyla karşılaştırılır, bu yüzden bazı kontroller ilk günlerde "Atlandı" görünür.
 
@@ -58,6 +59,40 @@ Bir rapor için yalnızca `name`, `source` ve rapor kimliği zorunludur. `date_c
 | Dosya | İzin gerekmez. API erişimi alınamıyorsa raporu Excel/CSV olarak bir klasöre abone et, `type: file` ile oku. |
 
 Şirket verisine API ile bağlanmadan önce BI yöneticinden onay al.
+
+## Rakamları veritabanından doğrula
+
+Diğer kontroller "bu rakam normal görünüyor mu?" diye bakar. Kontrol SQL'i "bu rakam doğru mu?" sorusunu cevaplar ve istatistiğin göremeyeceği kadar küçük farkları da bulur:
+
+> 'Ciro' tutmuyor (20 karşılaştırmada 1 fark). 26.12.2026, Ege: raporda 311.132, veritabanında 338.187 (%8,00 eksik).
+
+```yaml
+databases:
+  dwh: {url_env: DWH_URL}      # adres .env dosyasında durur
+
+reports:
+  - name: Günlük Satış
+    # ...
+    control:
+      database: dwh
+      days: 5                  # son 5 kapanmış gün
+      tolerance_pct: 0.5
+      sql: |
+        SELECT tarih AS "Tarih", bolge AS "Bölge", SUM(ciro) AS "Ciro"
+        FROM satis
+        WHERE tarih >= :start AND tarih < :next_day
+        GROUP BY tarih, bolge
+```
+
+- Kolonlara `AS` ile rapordaki adlarını ver. `metrics` içindekiler karşılaştırılır, diğerleri kırılım sayılır.
+- Tarih sınırı zorunludur: `:start` ile birlikte `:next_day` (saat içeren kolonlarda da doğru çalışır) veya `:end` (son gün dahil).
+- SQL'i raporun sorgusundan kopyalama, basitçe kendin yaz. Kopyalarsan sorgudaki hata iki tarafta da aynı çıkar ve görünmez.
+- Yalnızca `SELECT` kabul edilir. Asıl güvence veritabanı kullanıcısının salt okunur olmasıdır.
+- Rapor yenilenmemişse sorgu çalışmaz. Aynı sorguyu kullanan raporlar için sorgu bir kez çalışır.
+- Bulut veritabanlarında sorgu ücretli olabilir. Tablo tarihe göre bölümlenmişse (partition) yalnızca son günler okunur.
+- Haftalık ve aylık raporlarda henüz desteklenmez, "Atlandı" görünür.
+
+Veritabanı sürücüsünü ayrıca kurman gerekir; örnek adresler `.env.example` içinde.
 
 ## Her sabah otomatik çalıştır
 
@@ -86,9 +121,9 @@ Windows Görev Zamanlayıcı'ya bir görev ekler ve özeti tarayıcıda açar. B
 
 Oynaklığı yüksek metriklerde ani düşüşlerin bir kısmı normal dalgalanmadan ayırt edilemez. Bu raporlarda `sensitivity: 3` daha çok yakalar, daha çok da yanlış alarm verir.
 
-**Henüz gerçek bir sunucuda denenmedi.** Bağlantılar resmî API dokümanlarına ve MicroStrategy'nin açık kaynak kütüphanesindeki yanıt yapısına göre yazıldı, taklit sunucuyla test edildi. İlk gerçek bağlantıda küçük uyarlamalar gerekebilir.
+**Henüz gerçek bir sunucuda denenmedi.** Bağlantılar resmî API dokümanlarına ve MicroStrategy'nin açık kaynak kütüphanesindeki yanıt yapısına göre yazıldı, taklit sunucuyla test edildi. Kontrol SQL'i yalnızca SQLite üzerinde denendi. İlk gerçek bağlantıda küçük uyarlamalar gerekebilir.
 
-Agent yalnızca verinin bozulup bozulmadığını anlar. Rakamların iş mantığı açısından doğru hesaplanıp hesaplanmadığını bilemez.
+Kontrol SQL'i yazılmayan raporlarda agent yalnızca verinin bozulup bozulmadığını anlar, rakamın doğru hesaplandığını bilemez. Kaynak tablodaki veri yanlışsa kontrol SQL'i de bunu göremez.
 
 ## Geliştirme
 
@@ -101,6 +136,7 @@ python -m pytest -q
 |---|---|
 | `reportwatch/connectors/` | Her BI aracı için bir bağlantı |
 | `reportwatch/checks.py` | Tüm kontroller |
+| `reportwatch/control.py` | Kontrol SQL'i ve karşılaştırma |
 | `reportwatch/history.py` | Önceki sabahların özeti (SQLite, yalnızca toplamlar) |
 | `reportwatch/demo/` | Sahte veri ve taklit BI sunucusu |
 

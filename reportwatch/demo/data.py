@@ -80,6 +80,14 @@ def region_crash(df):
     return out
 
 
+def small_gap(df, factor=0.92):
+    """Too small to look unusual: one region is a little short on one day."""
+    out = df.copy()
+    day_before = df["Tarih"].max() - pd.Timedelta(days=1)
+    out.loc[(df["Tarih"] == day_before) & (df["Bölge"] == "Ege"), "Ciro"] *= factor
+    return out
+
+
 FAULTS = {
     "Güncellik": stale,
     "Eksik gün": missing_day,
