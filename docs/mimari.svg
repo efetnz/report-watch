@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1130" viewBox="0 0 1400 1130" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1234" viewBox="0 0 1400 1234" font-family="Segoe UI, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6871"/></marker></defs>
-<rect width="1400" height="1130" fill="#f6f7f8"/>
+<rect width="1400" height="1234" fill="#f6f7f8"/>
 <text x="60" y="62" font-size="30" font-weight="600" fill="#1c2126" text-anchor="start">report-watch nasıl çalışır</text>
 <text x="60" y="92" font-size="16" font-weight="400" fill="#5d6871" text-anchor="start">Her şey kendi bilgisayarında çalışır. Yapay zekâ modeli yok; kararı kurallar ve istatistik verir.</text>
 <text x="60" y="142" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">1. Başlat</text>
@@ -38,7 +38,6 @@
 <text x="76" y="697" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rapor boş mu</text>
 <text x="76" y="718" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">#DIV/0!, mükerrer satır</text>
 <text x="76" y="739" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tanımlı alt ve üst sınırlar</text>
-<text x="76" y="760" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rakam veritabanıyla aynı mı (SQL)</text>
 <rect x="370" y="600" width="290" height="186" rx="8" fill="#fff" stroke="#c3cad0"/>
 <text x="386" y="630" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Geçmişle karşılaştırma</text>
 <text x="386" y="655" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Toplamlar alışılmış seviyede mi</text>
@@ -57,23 +56,23 @@
 <line x1="664" y1="725" x2="764" y2="725" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
 <text x="716" y="748" font-size="13.5" font-weight="400" fill="#5d6871" text-anchor="middle">bugünkü</text>
 <line x1="510" y1="532" x2="510" y2="594" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
-<text x="60" y="840" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">5. Karar ver</text>
-<rect x="60" y="854" width="286" height="80" rx="8" fill="#fbeae9" stroke="#fbeae9"/>
-<text x="76" y="884" font-size="17" font-weight="600" fill="#b3261e" text-anchor="start">Sorun</text>
-<text x="76" y="909" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">En az bir ciddi bulgu var</text>
-<rect x="367" y="854" width="286" height="80" rx="8" fill="#fdf1dc" stroke="#fdf1dc"/>
-<text x="383" y="884" font-size="17" font-weight="600" fill="#855300" text-anchor="start">Uyarı</text>
-<text x="383" y="909" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Şüpheli, göz atman yeterli</text>
-<rect x="674" y="854" width="286" height="80" rx="8" fill="#e6f3ea" stroke="#e6f3ea"/>
-<text x="690" y="884" font-size="17" font-weight="600" fill="#256b3e" text-anchor="start">Tamam</text>
-<text x="690" y="909" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Açmana gerek yok</text>
-<line x1="510" y1="786" x2="510" y2="848" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
-<text x="60" y="988" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">6. Göster</text>
-<rect x="60" y="1002" width="900" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
-<text x="76" y="1032" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">HTML özet</text>
-<text x="76" y="1057" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tarayıcıda açılır. Sorunlu raporlar en üstte, sebebi ve beklenen değerle birlikte</text>
-<line x1="510" y1="934" x2="510" y2="996" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
-<rect x="1000" y="156" width="340" height="926" rx="8" fill="#eef3f8" stroke="#c3cad0"/>
+<text x="60" y="944" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">5. Karar ver</text>
+<rect x="60" y="958" width="286" height="80" rx="8" fill="#fbeae9" stroke="#fbeae9"/>
+<text x="76" y="988" font-size="17" font-weight="600" fill="#b3261e" text-anchor="start">Sorun</text>
+<text x="76" y="1013" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">En az bir ciddi bulgu var</text>
+<rect x="367" y="958" width="286" height="80" rx="8" fill="#fdf1dc" stroke="#fdf1dc"/>
+<text x="383" y="988" font-size="17" font-weight="600" fill="#855300" text-anchor="start">Uyarı</text>
+<text x="383" y="1013" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Şüpheli, göz atman yeterli</text>
+<rect x="674" y="958" width="286" height="80" rx="8" fill="#e6f3ea" stroke="#e6f3ea"/>
+<text x="690" y="988" font-size="17" font-weight="600" fill="#256b3e" text-anchor="start">Tamam</text>
+<text x="690" y="1013" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Açmana gerek yok</text>
+<line x1="510" y1="890" x2="510" y2="952" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="60" y="1092" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">6. Göster</text>
+<rect x="60" y="1106" width="900" height="80" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="1136" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">HTML özet</text>
+<text x="76" y="1161" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Tarayıcıda açılır. Sorunlu raporlar en üstte, sebebi ve beklenen değerle birlikte</text>
+<line x1="510" y1="1038" x2="510" y2="1100" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1000" y="156" width="340" height="1030" rx="8" fill="#eef3f8" stroke="#c3cad0"/>
 <text x="1000" y="142" font-size="15" font-weight="600" fill="#1f5f99" text-anchor="start">İstatistik nasıl karar veriyor?</text>
 <text x="1020" y="190" font-size="15" font-weight="600" fill="#1c2126" text-anchor="start">Bugünkü değer</text>
 <text x="1020" y="222" font-size="25" font-weight="600" fill="#1f5f99" text-anchor="start">502.622</text>
@@ -104,4 +103,12 @@
 <rect x="1020" y="914" width="300" height="58" rx="6" fill="#fbeae9"/>
 <text x="1034" y="938" font-size="16" font-weight="600" fill="#b3261e" text-anchor="start">Sonuç: Sorun</text>
 <text x="1034" y="960" font-size="14.5" font-weight="400" fill="#b3261e" text-anchor="start">8,6 kat sapma ve %64 fark</text>
+<rect x="60" y="806" width="600" height="84" rx="8" fill="#fff" stroke="#c3cad0"/>
+<text x="76" y="836" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">SQL kontrolü (isteğe bağlı)</text>
+<text x="76" y="861" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Rapordaki rakam, kontrol SQL'inin veritabanından getirdiğiyle aynı mı</text>
+<rect x="770" y="806" width="190" height="84" rx="8" fill="#eef3f8" stroke="#c3cad0"/>
+<text x="786" y="836" font-size="17" font-weight="600" fill="#1c2126" text-anchor="start">Şirket veritabanı</text>
+<text x="786" y="861" font-size="14.5" font-weight="400" fill="#5d6871" text-anchor="start">Son kapanmış günler</text>
+<line x1="766" y1="848" x2="666" y2="848" stroke="#5d6871" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="716" y="838" font-size="13.5" font-weight="400" fill="#5d6871" text-anchor="middle">SELECT</text>
 </svg>
